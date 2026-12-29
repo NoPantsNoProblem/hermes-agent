@@ -21,6 +21,7 @@ from agent.completion_notices.awaiting import release, take_ready
 from agent.completion_notices.rendering import OPT_IN_WAKE_TYPES, WAKE_NOTICE_KINDS, should_surface_notification
 from agent.i18n import t
 from agent.retry_utils import jittered_backoff
+from agent.steer_marker import neutralize_steer_marker
 from gateway.config import Platform, _BUILTIN_PLATFORM_VALUES
 from gateway.platforms.base import BasePlatformAdapter, _mark_notify_metadata
 from gateway.platforms.event import MessageEvent, MessageType
@@ -1376,7 +1377,7 @@ class GatewayNotificationsMixin(GatewayUpdateNotificationsMixin, GatewayNotifica
                 "the process tool if they affect the conclusion."
             )
         lines.append("If a result does not change the current conclusion, absorb it silently.]")
-        return "\n".join(lines)
+        return neutralize_steer_marker("\n".join(lines))
 
     def _record_coalesced_completion_siblings(self, events: list[dict]) -> None:
         """Extend a successful primary delivery claim to its batched siblings."""
